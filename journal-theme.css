@@ -14,3 +14,31 @@
 /* Raise only the emerging materials, keeping the other folder labels accessible. */
 .scrap-archive .scrap-file.folder-item,.scrap-archive .scrap-file:nth-child(even),.scrap-archive .scrap-file:nth-child(3),.scrap-archive .scrap-file:last-child,.scrap-archive .scrap-file.is-open{z-index:auto!important;rotate:none;isolation:auto}
 .file-backing{z-index:calc(var(--i)*3 + 1)}.file-cover{z-index:calc(var(--i)*3 + 3)}.file-materials{z-index:calc(var(--i)*3 + 2);clip-path:inset(0 0 65px 0)}.is-open .file-materials{z-index:100}.file-bow,.file-paperclip,.binder-clip{z-index:calc(var(--i)*3 + 4)}
+
+/* Fit the PDC folder preview to its landscape photograph. */
+#preview-pdc {
+  width: min(48%, 440px, calc(var(--preview-height) * 1.4));
+  height: auto;
+}
+
+#preview-pdc .pdc-preview-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+}
+
+#preview-pdc .pdc-preview-photo img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+@media (max-width: 700px) {
+  #preview-pdc {
+    width: min(78%, 440px, calc(var(--preview-height) * 1.4));
+  }
+}
