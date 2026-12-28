@@ -6,4 +6,34 @@ document.querySelectorAll('.chat-demo').forEach(w=>{w.querySelector('.chat-next'
 document.querySelectorAll('.experience-card').forEach(c=>{function update(){const n=c.querySelectorAll('input:checked').length;c.querySelector('.experience-result').textContent=n?`已记录 ${n} 项体验，合拍就记住这一款。`:'合拍，就记住这一款。'}c.addEventListener('change',update);c.querySelector('.experience-reset').onclick=()=>{c.querySelectorAll('input').forEach(x=>x.checked=false);update()}});
 document.addEventListener('click',e=>{const tab=e.target.closest('[data-phone-tab]');if(tab){const phone=tab.closest('.phone-model');phone.querySelectorAll('[data-phone-view]').forEach(v=>v.hidden=v.dataset.phoneView!==tab.dataset.phoneTab);phone.querySelectorAll('.phone-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.phoneTab===tab.dataset.phoneTab))}const rec=e.target.closest('.phone-record');if(rec){const phone=rec.closest('.phone-model');phone.querySelectorAll('.record-status').forEach(s=>s.textContent='今日护理已记录 ✓');rec.textContent='已完成今日护理 ✓';rec.disabled=true}const kit=e.target.closest('.kit-toggle');if(kit){const closed=kit.closest('.kit-display').classList.toggle('is-closed');kit.textContent=closed?'打开护理盒 ↗':'合上护理盒 ↗';kit.setAttribute('aria-expanded',String(!closed))}const envelope=e.target.closest('.envelope-toggle');if(envelope){const open=envelope.closest('.envelope-widget').classList.toggle('is-open');envelope.setAttribute('aria-expanded',String(open));envelope.textContent=open?'收起信件 ↘':'打开信封 ↗'}});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('[data-tilt]').forEach(el=>{el.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;const target=el.querySelector('.phone-model,.kit-scene');if(target)target.style.transform=`rotateX(${-y*10}deg) rotateY(${x*16}deg) rotateZ(-3deg)`});el.addEventListener('pointerleave',()=>{const target=el.querySelector('.phone-model,.kit-scene');if(target)target.style.transform=''})});
-document.querySelectorAll('.load-instagram').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.loaded)return;button.dataset.loaded='true';button.setAttribute('aria-expanded','true');button.textContent='Instagram 视频';const stage=button.parentElement.querySelector('.instagram-embed-stage');stage.innerHTML='<blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DfpkDKcIYP2/" data-instgrm-version="14"><a href="https://www.instagram.com/reel/DfpkDKcIYP2/" target="_blank" rel="noopener noreferrer">在 Instagram 查看视频 ↗</a></blockquote>';const s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';stage.appendChild(s)}));
+document.querySelectorAll('.load-instagram[data-instagram-url]').forEach(button => {
+  button.addEventListener('click', () => {
+    if (button.dataset.loaded) return;
+    const url = button.dataset.instagramUrl;
+    const stage = button.parentElement.querySelector('.instagram-embed-stage');
+    const post = document.createElement('blockquote');
+    post.className = 'instagram-media';
+    post.dataset.instgrmPermalink = url;
+    post.dataset.instgrmVersion = '14';
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = '在 Instagram 查看视频 ↗';
+    post.appendChild(link);
+    stage.appendChild(post);
+
+    button.dataset.loaded = 'true';
+    button.setAttribute('aria-expanded', 'true');
+    button.textContent = 'Instagram 视频';
+    if (window.instgrm?.Embeds) {
+      window.instgrm.Embeds.process();
+    } else {
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.instagram.com/embed.js';
+      stage.appendChild(script);
+    }
+  });
+});
